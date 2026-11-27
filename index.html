@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bexyhub Universal Medical and Nursing Hub</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-alt: #eef3f9;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #0f4c81;
+      --primary-dark: #093256;
+      --accent: #0d9488;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+      --border: #dbe4ef;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; }
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 18px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      max-width: 1360px;
+      margin: 0 auto 14px;
+    }
+    .brand-title { font-size: 1.3rem; font-weight: 700; }
+    .brand-sub { font-size: 0.85rem; opacity: 0.92; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .badge {
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.28);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .level-bar {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .level-btn {
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .level-btn.active { background: #fff; color: var(--primary-dark); }
+
+    .layout {
+      max-width: 1360px;
+      margin: 20px auto;
+      padding: 0 18px 40px;
+      display: grid;
+      grid-template-columns: 275px 1fr;
+      gap: 20px;
+    }
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+    .sidebar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      height: fit-content;
+    }
+    .nav-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      padding: 11px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .nav-btn:hover { background: var(--surface-alt); }
+    .nav-btn.active { background: var(--primary); color: #fff; }
+    .tag-live {
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #dcfce7;
+      color: #166534;
+    }
+    .nav-btn.active .tag-live { background: rgba(255,255,255,0.22); color: #fff; }
+
+    .role-banner {
+      background: var(--surface-alt);
+      border-left: 4px solid var(--accent);
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin-bottom: 18px;
+      font-size: 0.92rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .card h2 { font-size: 1.1rem; margin-bottom: 6px; color: var(--primary-dark); }
+    .card p.desc { font-size: 0.86rem; color: var(--muted); margin-bottom: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .field label { display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 4px; color: var(--muted); }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      background: #fff;
+    }
+    .field textarea { min-height: 75px; resize: vertical; }
+    .action-btn {
+      margin-top: 14px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.88rem;
+      margin-right: 8px;
+    }
+    .action-btn.secondary { background: var(--primary); }
+    .action-btn:hover { opacity: 0.92; }
+    .result-box {
+      margin-top: 14px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      white-space: pre-wrap;
+    }
+    .check-list { list-style: none; margin-top: 8px; }
+    .check-list li {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+    }
+    .disclaimer {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: #78350f;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      margin-top: 16px;
+    }
+    .module-panel { display: none; }
+    .module-panel.active { display: block; }
+    footer {
+      max-width: 1360px;
+      margin: 0 auto 30px;
+      padding: 0 18px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    @media print {
+      header, .sidebar, .action-btn, .disclaimer, footer { display: none !important; }
+      .layout { grid-template-columns: 1fr; margin: 0; padding: 0; }
+      .module-panel { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-top">
+      <div>
+        <div class="brand-title">Bexyhub Universal Medical and Nursing Hub</div>
+        <div class="brand-sub">Unified Clinical, Academic and Research Platform by Bexyhub</div>
+      </div>
+      <div class="badge-row">
+        <span class="badge">100% Free Access</span>
+        <span class="badge">By Bexyhub</span>
+        <span class="badge">Deepak Kumar • MSc Nursing and ICU</span>
+      </div>
+    </div>
+    <div class="level-bar" id="levelBar">
+      <button type="button" class="level-btn active" data-level="ANM">ANM</button>
+      <button type="button" class="level-btn" data-level="GNM">GNM</button>
+      <button type="button" class="level-btn" data-level="BSc / Post BSc Nursing">BSc / Post BSc Nursing</button>
+      <button type="button" class="level-btn" data-level="MSc Nursing">MSc Nursing</button>
+      <button type="button" class="level-btn" data-level="PhD and Researchers">PhD and Researchers</button>
+      <button type="button" class="level-btn" data-level="MBBS / Clinical">MBBS / Clinical</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <button type="button" class="nav-btn active" data-tab="icu">1. ICU and Clinical Calculators <span class="tag-live">Live</span></button>
+      <button type="button" class="nav-btn" data-tab="care">2. Nursing Care Studio <span class="tag-live">Live</span></button>
+      <button type="button" class="nav-btn" data-tab="research">3. MSc/PhD Research Hub <span class="tag-live">Live</span></button>
+      <button type="button" class="nav-btn" data-tab="mbbs">4. MBBS and Clinical Hub <span class="tag-live">Live</span></button>
+      <button type="button" class="nav-btn" data-tab="exam">5. Exam and Case Prep <span class="tag-live">Live</span></button>
+      <button type="button" class="nav-btn" data-tab="saved">6. Saved and Export <span class="tag-live">Live</span></button>
+    </aside>
+
+    <main>
+      <div class="role-banner" id="roleBanner">
+        <strong>Active Track: ANM</strong> — Focus on primary community care, maternal/child essentials, immunization readiness, safe basic calculations, and clear reporting.
+      </div>
+
+      <!-- MODULE 1 -->
+      <section class="module-panel active" id="tab-icu">
+        <div class="card">
+          <h2>IV Infusion and Drop Rate Calculator</h2>
+          <p class="desc">Calculate flow rate in mL/hr and drops/min from total volume, duration, and drop factor.</p>
+          <div class="grid-2">
+            <div class="field">
+              <label>Total Volume (mL)</label>
+              <input type="number" id="infVol" value="500" min="1" step="any" />
+            </div>
+            <div class="field">
+              <label>Duration (Hours)</label>
+              <input type="number" id="infHours" value="8" min="0.1" step="any" />
+            </div>
+            <div class="field">
+              <label>Drop Factor (gtt/mL)</label>
+              <select id="dropFactor">
+                <option value="20">Macro Drip (20 gtt/mL)</option>
+                <option value="15">Macro Drip (15 gtt/mL)</option>
+                <option value="60">Micro Drip (60 gtt/mL)</option>
+              </select>
+            </div>
+          </div>
+          <button type="button" class="action-btn" id="btnInfusion">Calculate Infusion Rate</button>
+          <div class="result-box" id="infResult">Flow Rate: 62.50 mL/hr | Drip Rate: 21 drops/min</div>
+        </div>
+
+        <div class="card">
+          <h2>Weight-Based Continuous Infusion (mcg/kg/min to mL/hr)</h2>
+          <p class="desc">Convert ordered dose in mcg/kg/min into hourly infusion volume (mL/hr).</p>
+          <div class="grid-2">
+            <div class="field">
+              <label>Patient Weight (kg)</label>
+              <input type="number" id="ptWeight" value="70" min="1" step="any" />
+            </div>
+            <div class="field">
+              <label>Ordered Dose (mcg/kg/min)</label>
+              <input type="number" id="doseMcgKgMin" value="5" min="0" step="any" />
+            </div>
+            <div class="field">
+              <label>Drug in Syringe / Bag (mg)</label>
+              <input type="number" id="drugMg" value="50" min="0.1" step="any" />
+            </div>
+            <div class="field">
+              <label>Total Diluent Volume (mL)</label>
+              <input type="number" id="diluentMl" value="50" min="1" step="any" />
+            </div>
+          </div>
+          <button type="button" class="action-btn" id="btnSyringe">Calculate mL/hr</button>
+          <div class="result-box" id="syringeResult">Concentration: 1000.0 mcg/mL | Rate: 21.00 mL/hr</div>
+        </div>
+
+        <div class="card">
+          <h2>Glasgow Coma Scale (GCS) Quick Estimator</h2>
+          <p class="desc">Select Eye (E), Verbal (V), and Motor (M) responses (Total score range: 3 to 15).</p>
+          <div class="grid-2">
+            <div class="field">
+              <label>Eye Opening (E: 1 to 4)</label>
+              <select id="gcsE">
+                <option value="4">4 - Spontaneous</option>
+                <option value="3">3 - To sound</option>
+                <option value="2">2 - To pressure</option>
+                <option value="1">1 - None</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Verbal Response (V: 1 to 5)</label>
+              <select id="gcsV">
+                <option value="5">5 - Oriented</option>
+                <option value="4">4 - Confused</option>
+                <option value="3">3 - Words</option>
+                <option value="2">2 - Sounds</option>
+                <option value="1">1 - None</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Motor Response (M: 1 to 6)</label>
+              <select id="gcsM">
+                <option value="6">6 - Obeys commands</option>
+                <option value="5">5 - Localizing</option>
+                <option value="4">4 - Normal flexion</option>
+                <option value="3">3 - Abnormal flexion</option>
+                <option value="2">2 - Extension</option>
+                <option value="1">1 - None</option>
+              </select>
+            </div>
+          </div>
+          <button type="button" class="action-btn" id="btnGCS">Calculate GCS Score</button>
+          <div class="result-box" id="gcsResult">Total GCS: 15 / 15 (E4 V5 M6)</div>
+        </div>
+      </section>
+
+      <!-- MODULE 2 -->
+      <section class="module-panel" id="tab-care">
+        <div class="card">
+          <h2>Structured Nursing Care Plan (NCP) Builder</h2>
+          <p class="desc">Generate a clean, structured care plan for clinical and academic documentation.</p>
+          <div class="grid-2">
+            <div class="field">
+              <label>Clinical Focus / System</label>
+              <input type="text" id="ncpFocus" placeholder="e.g., Acute Respiratory Distress / Post-Op Care" />
+            </div>
+            <div class="field">
+              <label>Priority Nursing Diagnosis</label>
+              <input type="text" id="ncpDx" placeholder="e.g., Impaired gas exchange related to..." />
+            </div>
+          </div>
+          <div class="grid-2" style="margin-top:12px;">
+            <div class="field">
+              <label>Key Assessment Cues</label>
+              <textarea id="ncpAssess" placeholder="SpO2, RR, breath sounds, vitals, patient complaints..."></textarea>
+            </div>
+            <div class="field">
+              <label>Expected Outcome / Goal</label>
+              <textarea id="ncpGoal" placeholder="Target outcome and timeframe..."></textarea>
+            </div>
+            <div class="field">
+              <label>Planned Nursing Interventions</label>
+              <textarea id="ncpInterv" placeholder="Positioning, monitoring, safety, documentation..."></textarea>
+            </div>
+            <div class="field">
+              <label>Evaluation Criteria</label>
+              <textarea id="ncpEval" placeholder="Outcome status and reassessment plan..."></textarea>
+            </div>
+          </div>
+          <button type="button" class="action-btn" id="btnNCP">Generate Care Plan</button>
+          <button type="button" class="action-btn secondary" id="btnSaveNCP">Save to Notes</button>
+          <div class="result-box" id="ncpOutput">Fill in the fields above and click "Generate Care Plan".</div>
+        </div>
+
+        <div class="card">
+          <h2>Shift and Bedside Safety Readiness Checklist</h2>
+          <p class="desc">Interactive bedside verification list for ward, emergency, and ICU handovers.</p>
+          <ul class="check-list">
+            <li><input type="checkbox" /> <span>Patient identity, allergy status, and active clinical orders verified</span></li>
+            <li><input type="checkbox" /> <span>Airway, oxygen supply, suction, and emergency resuscitation tray checked</span></li>
+            <li><input type="checkbox" /> <span>IV lines, infusion pump rates, drug labels, and patency confirmed</span></li>
+            <li><input type="checkbox" /> <span>Baseline vitals, intake/output chart, and escalation thresholds documented</span></li>
+            <li><input type="checkbox" /> <span>Infection control, hand hygiene, and biomedical waste segregation checked</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- MODULE 3 -->
+      <section class="module-panel" id="tab-research">
+        <div class="card">
+          <h2>PICO and Research Design Blueprint Builder</h2>
+          <p class="desc">Structure research questions, study designs, variables, and thesis/manuscript sections.</p>
+          <div class="grid-2">
+            <div class="field">
+              <label>Study Design</label>
+              <select id="resDesign">
+                <option value="Descriptive Cross-Sectional Study">Descriptive Cross-Sectional Study</option>
+                <option value="Quasi-Experimental Pre/Post Study">Quasi-Experimental Pre/Post Study</option>
+                <option value="Randomized Controlled Trial (RCT)">Randomized Controlled Trial (RCT)</option>
+                <option value="Cohort / Case-Control Study">Cohort / Case-Control Study</option>
+                <option value="Systematic Review / Qualitative Study">Systematic Review / Qualitative Study</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Population (P)</label>
+              <input type="text" id="resPop" placeholder="e.g., ICU nurses / post-op adults" />
+            </div>
+            <div class="field">
+              <label>Intervention / Exposure (I)</label>
+              <input type="text" id="resInt" placeholder="e.g., Structured clinical bundle" />
+            </div>
+            <div class="field">
+              <label>Comparison (C)</label>
+              <input type="text" id="resComp" placeholder="e.g., Routine care" />
+            </div>
+            <div class="field">
+              <label>Primary Outcome (O)</label>
+              <input type="text" id="resOut" placeholder="e.g., Competency score, adherence rate" />
+            </div>
+            <div class="field">
+              <label>Key Variables and Setting</label>
+              <input type="text" id="resVar" placeholder="Independent, dependent variables and setting" />
+            </div>
+          </div>
+          <button type="button" class="action-btn" id="btnResearch">Generate Research Blueprint</button>
+          <button type="button" class="action-btn secondary" id="btnSaveRes">Save to Notes</button>
+          <div class="result-box" id="resOutput">Enter your study parameters above and click "Generate Research Blueprint".</div>
+        </div>
+      </section>
+
+      <!-- MODULE 4 -->
+      <section class="module-panel" id="tab-mbbs">
+        <div class="card">
+          <h2>Clinical System and Bedside Workup Organizer</h2>
+          <p class="desc">Organize syndromic presentation, bedside examination notes, differentials, and workup plan.</p>
+          <div class="grid-2">
+            <div class="field">
+              <label>System / Specialty Focus</label>
+              <select id="mbbsSys">
+                <option value="Cardiovascular and Shock">Cardiovascular and Shock</option>
+                <option value="Respiratory and Airway">Respiratory and Airway</option>
+                <option value="Neurology and Consciousness">Neurology and Consciousness</option>
+                <option value="Infectious Disease and Sepsis">Infectious Disease and Sepsis</option>
+                <option value="Obstetrics, Pediatrics and Trauma">Obstetrics, Pediatrics and Trauma</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Chief Complaint and Duration</label>
+              <input type="text" id="mbbsChief" placeholder="e.g., Acute dyspnea and fever for 2 days" />
+            </div>
+          </div>
+          <div class="grid-2" style="margin-top:12px;">
+            <div class="field">
+              <label>Focused Bedside Examination Notes</label>
+              <textarea id="mbbsExam" placeholder="Vitals, systemic examination findings..."></textarea>
+            </div>
+            <div class="field">
+              <label>Differential Considerations and Workup Plan</label>
+              <textarea id="mbbsDiff" placeholder="Differentials, investigations, escalation cues..."></textarea>
+            </div>
+          </div>
+          <button type="button" class="action-btn" id="btnClinical">Generate Clinical Workup Note</button>
+          <button type="button" class="action-btn secondary" id="btnSaveClin">Save to Notes</button>
+          <div class="result-box" id="mbbsOutput">Fill in the clinical fields above and click "Generate Clinical Workup Note".</div>
+        </div>
+      </section>
+
+      <!-- MODULE 5 -->
+      <section class="module-panel" id="tab-exam">
+        <div class="card">
+          <h2>Exam, Viva and Case Presentation Prep</h2>
+          <p class="desc">Build structured case summaries and viva practice prompts for exams and clinical rounds.</p>
+          <div class="grid-2">
+            <div class="field">
+              <label>Topic / Case Title</label>
+              <input type="text" id="examTopic" placeholder="e.g., Septic Shock / Antenatal Care / Research Ethics" />
+            </div>
+            <div class="field">
+              <label>Preparation Format</label>
+              <select id="examMode">
+                <option value="Bedside Case Presentation">Bedside Case Presentation</option>
+                <option value="Oral Viva Practice">Oral Viva Practice</option>
+                <option value="Structured Short Note">Structured Short Note</option>
+              </select>
+            </div>
+          </div>
+          <div class="field" style="margin-top:12px;">
+            <label>Key Points / Core Takeaways</label>
+            <textarea id="examPoints" placeholder="Core definitions, pathophysiologic/clinical steps, key traps to avoid..."></textarea>
+          </div>
+          <button type="button" class="action-btn" id="btnExam">Generate Prep Sheet</button>
+          <button type="button" class="action-btn secondary" id="btnSaveExam">Save to Notes</button>
+          <div class="result-box" id="examOutput">Enter a topic and key points above to generate a structured prep sheet.</div>
+        </div>
+      </section>
+
+      <!-- MODULE 6 -->
+      <section class="module-panel" id="tab-saved">
+        <div class="card">
+          <h2>Saved Notes and Printable Summary Export</h2>
+          <p class="desc">View notes saved in your browser, print a clean summary, or download as a text file.</p>
+          <button type="button" class="action-btn" id="btnRefreshNotes">Refresh Saved Notes</button>
+          <button type="button" class="action-btn secondary" id="btnDownloadNotes">Download .TXT</button>
+          <button type="button" class="action-btn secondary" id="btnPrintPage">Print / Save PDF</button>
+          <button type="button" class="action-btn" id="btnClearNotes">Clear Saved Notes</button>
+          <div class="result-box" id="savedOutput">No saved notes yet. Generate any Care Plan, Research Blueprint, Clinical Note, or Prep Sheet and click "Save to Notes".</div>
+        </div>
+      </section>
+
+      <div class="disclaimer">
+        <strong>Clinical and Educational Notice:</strong> Built by Bexyhub for educational and clinical workflow support across ANM, GNM, BSc/Post BSc, MSc Nursing, PhD Researchers, and MBBS learners. Always independently verify drug dilutions, doses, institutional protocols, and clinical decisions before patient care.
+      </div>
+    </main>
+  </div>
+
+  <footer>
+    Bexyhub Universal Medical and Nursing Hub • Free Educational and Clinical Platform by Bexyhub
+  </footer>
+
+  <script>
+    (function () {
+      const roleNotes = {
+        "ANM": "Focus on primary community care, maternal/child essentials, immunization readiness, safe basic calculations, and clear reporting.",
+        "GNM": "Focus on ward and emergency nursing skills, IV/fluid safety, structured care plans, and clinical observation.",
+        "BSc / Post BSc Nursing": "Focus on evidence-based nursing care, clinical reasoning, pathophysiology links, and community/hospital practice.",
+        "MSc Nursing": "Focus on advanced clinical specialization, research methodology, teaching/administration, and critical appraisal.",
+        "PhD and Researchers": "Focus on research design, PICO/variables, study tracking, academic structure, and scholarly documentation.",
+        "MBBS / Clinical": "Focus on bedside clinical assessment, structured differential thinking, acute/ward readiness, and clear case synthesis."
+      };
+
+      let currentTrack = "ANM";
+      const STORAGE_KEY = "bexyhub_medhub_notes_v1";
+
+      document.querySelectorAll(".level-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll(".level-btn").forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          currentTrack = btn.getAttribute("data-level");
+          document.getElementById("roleBanner").innerHTML =
+            "<strong>Active Track: " + currentTrack + "</strong> — " + roleNotes[currentTrack];
+        });
+      });
+
+      document.querySelectorAll(".nav-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const tab = btn.getAttribute("data-tab");
+          document.querySelectorAll(".nav-btn").forEach(function (b) { b.classList.remove("active"); });
+          document.querySelectorAll(".module-panel").forEach(function (p) { p.classList.remove("active"); });
+          btn.classList.add("active");
+          const panel = document.getElementById("tab-" + tab);
+          if (panel) panel.classList.add("active");
+          if (tab === "saved") renderSavedNotes();
+        });
+      });
+
+      document.getElementById("btnInfusion").addEventListener("click", function () {
+        const vol = parseFloat(document.getElementById("infVol").value);
+        const hrs = parseFloat(document.getElementById("infHours").value);
+        const df = parseFloat(document.getElementById("dropFactor").value);
+        if (!vol || !hrs || hrs <= 0) {
+          document.getElementById("infResult").textContent = "Please enter valid positive numbers.";
+          return;
+        }
+        const mlPerHr = vol / hrs;
+        const gttPerMin = (vol * df) / (hrs * 60);
+        document.getElementById("infResult").textContent =
+          "Flow Rate: " + mlPerHr.toFixed(2) + " mL/hr | Drip Rate: " + Math.round(gttPerMin) + " drops/min";
+      });
+
+      document.getElementById("btnSyringe").addEventListener("click", function () {
+        const wt = parseFloat(document.getElementById("ptWeight").value);
+        const dose = parseFloat(document.getElementById("doseMcgKgMin").value);
+        const mg = parseFloat(document.getElementById("drugMg").value);
+        const ml = parseFloat(document.getElementById("diluentMl").value);
+        if (!wt || wt <= 0 || isNaN(dose) || !mg || mg <= 0 || !ml || ml <= 0) {
+          document.getElementById("syringeResult").textContent = "Please enter valid positive values.";
+          return;
+        }
+        const conc = (mg * 1000) / ml;
+        const rate = (wt * dose * 60) / conc;
+        document.getElementById("syringeResult").textContent =
+          "Concentration: " + conc.toFixed(1) + " mcg/mL | Rate: " + rate.toFixed(2) + " mL/hr";
+      });
+
+      document.getElementById("btnGCS").addEventListener("click", function () {
+        const e = parseInt(document.getElementById("gcsE").value, 10);
+        const v = parseInt(document.getElementById("gcsV").value, 10);
+        const m = parseInt(document.getElementById("gcsM").value, 10);
+        const total = e + v + m;
+        document.getElementById("gcsResult").textContent =
+          "Total GCS: " + total + " / 15 (E" + e + " V" + v + " M" + m + ")";
+      });
+
+      document.getElementById("btnNCP").addEventListener("click", function () {
+        const focus = document.getElementById("ncpFocus").value.trim() || "Not specified";
+        const dx = document.getElementById("ncpDx").value.trim() || "Not specified";
+        const assess = document.getElementById("ncpAssess").value.trim() || "Not specified";
+        const goal = document.getElementById("ncpGoal").value.trim() || "Not specified";
+        const interv = document.getElementById("ncpInterv").value.trim() || "Not specified";
+        const evalTxt = document.getElementById("ncpEval").value.trim() || "Not specified";
+
+        document.getElementById("ncpOutput").textContent = [
+          "BEXYHUB NURSING CARE PLAN",
+          "Track: " + currentTrack + " | Focus: " + focus,
+          "----------------------------------------",
+          "1. Assessment: " + assess,
+          "2. Diagnosis: " + dx,
+          "3. Goal: " + goal,
+          "4. Interventions: " + interv,
+          "5. Evaluation: " + evalTxt
+        ].join("\n");
+      });
+
+      document.getElementById("btnResearch").addEventListener("click", function () {
+        const design = document.getElementById("resDesign").value;
+        const pop = document.getElementById("resPop").value.trim() || "Not specified";
+        const intv = document.getElementById("resInt").value.trim() || "Not specified";
+        const comp = document.getElementById("resComp").value.trim() || "Not specified";
+        const out = document.getElementById("resOut").value.trim() || "Not specified";
+        const vars = document.getElementById("resVar").value.trim() || "Not specified";
+
+        document.getElementById("resOutput").textContent = [
+          "BEXYHUB RESEARCH BLUEPRINT",
+          "Track: " + currentTrack + " | Design: " + design,
+          "----------------------------------------",
+          "Population (P): " + pop,
+          "Intervention (I): " + intv,
+          "Comparison (C): " + comp,
+          "Outcome (O): " + out,
+          "Variables & Setting: " + vars
+        ].join("\n");
+      });
+
+      document.getElementById("btnClinical").addEventListener("click", function () {
+        const sys = document.getElementById("mbbsSys").value;
+        const chief = document.getElementById("mbbsChief").value.trim() || "Not specified";
+        const exam = document.getElementById("mbbsExam").value.trim() || "Not specified";
+        const diff = document.getElementById("mbbsDiff").value.trim() || "Not specified";
+
+        document.getElementById("mbbsOutput").textContent = [
+          "BEXYHUB CLINICAL WORKUP NOTE",
+          "Track: " + currentTrack + " | System: " + sys,
+          "----------------------------------------",
+          "Chief Complaint: " + chief,
+          "Bedside Exam: " + exam,
+          "Differentials & Workup: " + diff
+        ].join("\n");
+      });
+
+      document.getElementById("btnExam").addEventListener("click", function () {
+        const topic = document.getElementById("examTopic").value.trim() || "Not specified";
+        const mode = document.getElementById("examMode").value;
+        const pts = document.getElementById("examPoints").value.trim() || "Not specified";
+
+        document.getElementById("examOutput").textContent = [
+          "BEXYHUB EXAM AND VIVA PREP SHEET",
+          "Track: " + currentTrack + " | Mode: " + mode,
+          "----------------------------------------",
+          "Topic: " + topic,
+          "Key Points: " + pts
+        ].join("\n");
+      });
+
+      function saveNoteText(label, text) {
+        if (!text || text.indexOf("Fill in") === 0 || text.indexOf("Enter your") === 0 || text.indexOf("Enter a topic") === 0) {
+          return;
+        }
+        let list = [];
+        try {
+          list = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        } catch (e) {
+          list = [];
+        }
+        list.unshift("[" + label + " | " + currentTrack + "]\n" + text);
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, 30)));
+        } catch (e) {}
+        renderSavedNotes();
+      }
+
+      function renderSavedNotes() {
+        let list = [];
+        try {
+          list = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        } catch (e) {
+          list = [];
+        }
+        const box = document.getElementById("savedOutput");
+        if (!list.length) {
+          box.textContent = "No saved notes yet.";
+          return;
+        }
+        box.textContent = list.join("\n\n========================================\n\n");
+      }
+
+      document.getElementById("btnSaveNCP").addEventListener("click", function () {
+        saveNoteText("Care Plan", document.getElementById("ncpOutput").textContent);
+      });
+      document.getElementById("btnSaveRes").addEventListener("click", function () {
+        saveNoteText("Research", document.getElementById("resOutput").textContent);
+      });
+      document.getElementById("btnSaveClin").addEventListener("click", function () {
+        saveNoteText("Clinical Note", document.getElementById("mbbsOutput").textContent);
+      });
+      document.getElementById("btnSaveExam").addEventListener("click", function () {
+        saveNoteText("Exam Prep", document.getElementById("examOutput").textContent);
+      });
+      document.getElementById("btnRefreshNotes").addEventListener("click", renderSavedNotes);
+
+      document.getElementById("btnDownloadNotes").addEventListener("click", function () {
+        const content = document.getElementById("savedOutput").textContent;
+        const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "bexyhub-medhub-notes.txt";
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      document.getElementById("btnPrintPage").addEventListener("click", function () {
+        window.print();
+      });
+
+      document.getElementById("btnClearNotes").addEventListener("click", function () {
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        renderSavedNotes();
+      });
+    })();
+  </script>
+</body>
+</html>
